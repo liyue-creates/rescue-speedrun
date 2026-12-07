@@ -286,13 +286,78 @@ button{font-family:inherit;color:inherit;cursor:pointer}
 .tab.on .n{background:var(--rose);color:#fff;border-color:var(--rose)}
 #brand{display:none}
 .clean #tabs{display:none}
+#mindwrap{overflow:clip}
+#mindwrap:has(.focus) .mtools{right:395px}
+#mindwrap:has(.focus) .mhint{display:none}
+#mindwrap .mtools{bottom:48px}
+#mindwrap .mhint{bottom:50px}
+#plan{position:absolute;top:68px;left:32px;right:32px;z-index:7;display:flex;align-items:center;gap:12px;padding:6px 4px 10px;overflow:auto;white-space:nowrap}
+#plan b{color:var(--rose);font-size:17px}#plan button[aria-pressed=true]{background:var(--yellow)}
+#plan~#mindwrap,#plan~#mapwrap{top:125px}
+#mSub{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+#v-map .head .h1,#mapMode{flex-shrink:0}
+#lab-experiment{overflow:auto;gap:15px;padding:6px 0}
+#lab-experiment h2{margin:0;font-size:24px}
+#experimentBox{width:min(740px,90%);padding:20px;background:#fffafa;border:2px solid var(--ink);border-radius:18px;box-shadow:6px 6px #f5d1de}
+#experimentBox .bar{height:20px;background:#eeeef4;border-radius:8px;margin:6px 0 14px;overflow:hidden}
+#experimentBox i{display:block;height:100%;background:#90c7da;transition:width .18s}
+#experimentBox #curBar{background:#d16c90}
+#trial{width:100%;accent-color:var(--rose)}
+#finding{font-size:18px;line-height:1.6;max-width:780px;text-align:center}
+#station:has(#recall .covered)>:is(.body,.secrow,.check,.why){visibility:hidden}
+#recall{padding:15px 18px;margin:16px 0 20px;border-radius:16px;border:1.6px solid var(--ink);background:#fffcf7;box-shadow:4px 4px #f2d7dd}
+#recall header{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+#recall header b{font-size:18px}
+#recall .recallSet{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(146px,100%),1fr));gap:10px;margin:14px 0 9px}
+#recall .recallGroup{border-radius:11px;padding:12px 7px;border:1.4px solid var(--ink);background:#edf6ff;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:10px}
+#recall .recallGroup:nth-child(3n+2){background:#fff1f5}
+#recall .recallGroup:nth-child(3n){background:#fff6d6}
+#recall .recallGroup b{font-size:16px;line-height:1.5}
+#recall .recallGroup:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+#recall .recallItems{position:relative;width:100%;font-size:16px;line-height:1.6}
+#recall .covered .recallNames{visibility:hidden}
+#recall .covered .recallItems:after{content:"点开核对";inset:0;display:grid;place-items:center;position:absolute;color:var(--rose);font-size:14px;border:1px dashed currentColor;border-radius:8px}
+#recall footer{font-size:13px;color:var(--ink2)}
+#station{padding-bottom:82px;overflow-wrap:anywhere}
+#station details{margin:16px 0;max-width:1020px;border-top:1px solid #d9e0e8;padding:12px 0}
+#station summary{cursor:pointer;font-size:16px;color:var(--ink2)}
+#station details .why{margin-top:12px}
+#station .demo{margin:12px 0;max-width:760px}
+.demo iframe{display:block;border:0;width:100%;margin:10px 0;border-radius:14px;background:#f1f6ff}
+.demo small,.ask small{display:block;color:var(--ink2);line-height:1.55;font-size:14px}
+.ask{margin:16px 0;max-width:760px}
+.ask p{font-size:17px;line-height:1.6;margin:6px 0 10px}
+.ask textarea{display:block;width:100%;height:100px;font:inherit}
+#station:has(#recall .covered)>:is(details,.ask,.demo,.btnrow){visibility:hidden}
+@media(max-width:800px){
+ #app{inset:6px!important}
+ #v-route.on{display:flex;flex-direction:column;bottom:50px}
+ .clean #v-route.on{bottom:0}
+ #steps{display:flex;flex:none;overflow:auto;gap:6px;padding:8px;border:0;border-bottom:1px solid #dae1ee}
+ #steps .orders,#steps .tg{display:none}
+ #steps .step{flex:0 0 auto;width:auto;font-size:14px;align-items:center;gap:5px;padding:6px}
+ #steps .num{width:24px;height:24px;font-size:14px}
+ #station{min-height:0;min-width:0;flex:1;padding:14px 12px 85px}
+ #station h2{font-size:23px;line-height:1.35}
+ #station .tag{font-size:13px;padding:3px 7px}
+ #station .body p,#station .why,#station .ask p{font-size:16px;line-height:1.6}
+ #station .secrow{grid-template-columns:minmax(0,1fr)}
+ #station .stack{max-width:90%}
+ #station .thumb{max-width:100%}
+ #station .nav2{flex-wrap:wrap}
+ #station .btn{font-size:14px;padding:6px 10px;white-space:normal}
+ #backchip{left:8px;top:auto;bottom:14px;font-size:13px;padding:5px}
+ #plan{left:8px;right:8px}
+ #detail{max-width:calc(100% - 16px)}
+ #recall{padding:12px}
+}
 </style>
 </head>
 <body>
 <div id="app">
   <div id="tabs">
     <button class="tab on" data-v="map" title="全景地图"><span class="n">1</span>全景地图</button>
-    <button class="tab" data-v="route" title="带学路线"><span class="n">2</span>带学路线</button>
+    <button class="tab" data-v="route" title="学习顺序"><span class="n">2</span>学习顺序</button>
     <button class="tab" data-v="lab" title="难点课件"><span class="n">3</span>难点课件</button>
     <button class="tab" data-v="cmp" title="原话对照"><span class="n">4</span>原话对照</button>
     <div id="brand"></div>
@@ -366,9 +431,9 @@ const esc=s=>String(s).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",
 const MAINSRC=C.sources.filter(s=>!s.extra);const total=MAINSRC.reduce((a,s)=>a+s.pages,0);
 $('#brand').innerHTML=`<b>${esc(C.title)}</b><br>${MAINSRC.length} 份讲义 · ${total} 页`;
 /* ----- tabs ----- */
-function show(v){$$('.tab').forEach(t=>t.classList.toggle('on',t.dataset.v===v));$$('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));if(v==='map')requestAnimationFrame(()=>{drawMap();layoutMind();if(!BACK)fitVisible()});if(v==='lab')requestAnimationFrame(()=>{layoutLens();(typeof layoutBins==='function'&&layoutBins())})}
+function show(v){if(v==='route')requestAnimationFrame(focusStep);$$('.tab').forEach(t=>t.classList.toggle('on',t.dataset.v===v));$$('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));if(v==='map')requestAnimationFrame(()=>{drawMap();layoutMind();if(!BACK)fitVisible()});if(v==='lab')requestAnimationFrame(()=>{layoutLens();(typeof layoutBins==='function'&&layoutBins())})}
 $$('.tab').forEach(t=>t.onclick=()=>show(t.dataset.v));
-if(/clean/.test(location.search))document.body.classList.add('clean');{const h=location.hash.slice(1);if(['map','route','lab','cmp'].includes(h))setTimeout(()=>show(h),0)}
+if(/clean/.test(location.search))document.body.classList.add('clean');{const h=location.hash.slice(1).split('/')[0];if(['map','route','lab','cmp'].includes(h))setTimeout(()=>show(h),0)}
 /* ===== 1 MAP ===== */
 const NODES={};C.map.groups.forEach(g=>g.nodes.forEach(n=>{n.g=g;NODES[n.id]=n}));
 NODES.root={...C.map.root,id:'root',g:null};
@@ -378,15 +443,16 @@ function routeOf(id){const i=C.route.findIndex(r=>r.nodes.includes(id));return i
 /* ---- floating detail card (shared) ---- */
 const APP=$('#app');let detailFor=null;
 function showDetail(id,anchorRect,opts={}){
-  const n=NODES[id];if(!n)return;detailFor=id;const rel=relOf(id);const pg=n.pg||(n.pages&&n.pages[0]);const ri=routeOf(id);
+  const n=NODES[id];if(!n)return;detailFor=id;const rel=relOf(id);const pg=n.pg||(n.pages&&n.pages[0]);const g=opts.dock&&focusedGoal?.focus===id?focusedGoal:null;const ri=g?C.route.findIndex(r=>r.id===g.station):routeOf(id);
   const D=$('#detail');
   D.innerHTML=`<button class="x" aria-label="关闭" style="position:absolute;right:10px;top:6px;border:none;background:none;font-size:22px">×</button>
+   ${g?`<div style="padding:0 18px 10px 0;color:var(--rose);line-height:1.55"><b>${esc(g.question)}</b><br>${esc(g.reason)}</div>`:''}
    <div class="dk ko" style="font-size:15px;color:var(--rose)">${esc(n.ko)}</div><h3 style="margin:2px 0 8px;font-weight:normal">${esc(n.zh)}</h3>
    <div class="plain" style="font-size:16.5px;line-height:1.65">${esc(n.plain)}</div>
    ${n.ex?`<div class="ex" style="font-family:var(--ko);font-size:15.5px;background:var(--yellow);border:1.4px dashed var(--ink);border-radius:10px;padding:7px 10px;margin-top:10px;line-height:1.5">${esc(n.ex)}</div>`:''}
-   ${rel.length?`<div style="font-size:13px;color:var(--ink2);margin:10px 0 4px">跟这些有关（已连线）</div><div style="display:flex;flex-wrap:wrap;gap:6px">${rel.map(r=>`<button class="pill" data-go="${r}">${esc(NODES[r].zh)}</button>`).join('')}</div>`:''}
+   ${rel.length?`<div style="font-size:13px;color:var(--ink2);margin:10px 0 4px">跟这些有关（已连线）</div><div style="display:flex;flex-wrap:wrap;gap:6px">${rel.map(r=>`<button class="pill" data-go="${r}" style="white-space:normal;text-align:left;line-height:1.45">${esc(NODES[r].zh)}${why(id,r)?" · "+esc(why(id,r)):""}</button>`).join('')}</div>`:''}
    <div style="font-size:13px;color:var(--ink2);margin-top:10px">${pg?`讲义第 ${pg[0]} 章 · 第 ${pg[1]} 页`:''}</div>
-   <div class="btnrow" style="margin-top:10px">${pg?`<button class="btn rose" data-pg="${pg[0]}-${pg[1]}">看原页</button>`:''}${ri!=null&&!opts.noRoute?`<button class="btn" data-rt="${ri}">带我学这一站</button>`:''}${opts.onMap?`<button class="btn" data-onmap="${id}">在地图上看</button>`:''}</div>`;
+   <div class="btnrow" style="margin-top:10px">${pg?`<button class="btn rose" data-pg="${pg[0]}-${pg[1]}">看原页</button>`:''}${ri!=null&&!opts.noRoute?`<button class="btn" data-rt="${ri}">去学这部分</button>`:''}${opts.onMap?`<button class="btn" data-onmap="${id}">在地图上看</button>`:''}</div>`;
   D.querySelector('.x').onclick=()=>{hideDetail();if(opts.onClose)opts.onClose()};
   D.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{if(opts.onGo)opts.onGo(b.dataset.go)});
   D.querySelectorAll('[data-pg]').forEach(b=>b.onclick=()=>{const [c,p]=b.dataset.pg.split('-').map(Number);openPV(c,p)});
@@ -473,22 +539,33 @@ function drawEdges(){let h='';Object.values(MN).forEach(t=>{if(t===ROOT||!visibl
    h+=`<path d="M${a[0]+OFF},${a[1]+OFF} C${mx+OFF},${a[1]+OFF} ${mx+OFF},${b[1]+OFF} ${b[0]+OFF},${b[1]+OFF}" fill="none" stroke="${col}" stroke-width="${t.depth===1?4:t.depth===2?3:2}" stroke-linecap="round"/>`});
  $('#medges').innerHTML=h}
 let MAINON=false;
+const goals=(C.goals||[]).filter(g=>MN[g.focus]&&C.route.some(r=>r.id===g.station));
+if(goals.length){
+ const plan=el('div','','<b>这次要学会</b>');plan.id='plan';MW.before(plan);
+ goals.forEach((g,i)=>{
+   const b=el('button','btn');b.textContent=(i+1)+'  '+g.question;
+   b.onclick=()=>{if(MAPMODE!=='mind')setMapMode('mind');requestAnimationFrame(()=>mindSelect(g.focus,true,g))};
+   plan.append(b);
+ });
+}
 const WHY=C.linkWhy||{};const why=(a,b)=>WHY[a+'|'+b]||WHY[b+'|'+a]||'';
-function drawRel(){let h='',lab='';
+function drawRel(){
+ $$('#plan button').forEach((b,i)=>b.setAttribute('aria-pressed',String(!!MSEL&&goals[i]===focusedGoal&&MSEL===goals[i].focus)));
+let h='',lab='';
   if(MSEL&&POS[MSEL]){const a=pt(MSEL);relOf(MSEL).forEach((r,i)=>{if(!MN[r]||!visible(MN[r]))return;const b=pt(r);const mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2;const dx=b[0]-a[0],dy=b[1]-a[1];const cx=mx-dy*.25,cy=my+dx*.25;
     h+=`<path d="M${a[0]+OFF},${a[1]+OFF} Q${cx+OFF},${cy+OFF} ${b[0]+OFF},${b[1]+OFF}" fill="none" stroke="#3157D5" stroke-width="4.5" stroke-dasharray="2000" stroke-dashoffset="2000" stroke-linecap="round"><animate attributeName="stroke-dashoffset" from="2000" to="0" dur=".8s" begin="${.35+i*.12}s" fill="freeze"/></path><circle cx="${b[0]+OFF}" cy="${b[1]+OFF}" r="7" fill="#3157D5"/>`;
-    const w=why(MSEL,r);if(w){const q=POS[r];const R=q.side>=0;const lx=R?q.x+q.w+14:q.x-14,ly=q.cy;lab+=`<text class="rl" x="${lx+OFF}" y="${ly+OFF}" text-anchor="${R?'start':'end'}" dominant-baseline="middle" opacity="0">${R?'← ':''}${esc(w)}${R?'':' →'}<animate attributeName="opacity" from="0" to="1" dur=".4s" begin="${.9+i*.12}s" fill="freeze"/></text>`}})}
+    const w=why(MSEL,r);if(w&&!HERO){const q=POS[r];const R=q.side>=0;const lx=R?q.x+q.w+14:q.x-14,ly=q.cy;lab+=`<text class="rl" x="${lx+OFF}" y="${ly+OFF}" text-anchor="${R?'start':'end'}" dominant-baseline="middle" opacity="0">${R?'← ':''}${esc(w)}${R?'':' →'}<animate attributeName="opacity" from="0" to="1" dur=".4s" begin="${.9+i*.12}s" fill="freeze"/></text>`}})}
   h+=lab;
-  if(MAINON){const ids=['t_c2','t_c3','t_c4'].filter(i=>POS[i]&&visible(MN[i]));for(let i=0;i<ids.length-1;i++){const a=pt(ids[i]),b=pt(ids[i+1]);h+=`<path d="M${a[0]+OFF},${a[1]+OFF} C${a[0]+OFF+160},${a[1]+OFF} ${b[0]+OFF+160},${b[1]+OFF} ${b[0]+OFF},${b[1]+OFF}" fill="none" stroke="#3157D5" stroke-width="3" stroke-dasharray="8 7"/>`}}
+  if(MAINON){const ids=mainPath().filter(i=>POS[i]&&visible(MN[i]));for(let i=0;i<ids.length-1;i++){const a=pt(ids[i]),b=pt(ids[i+1]);h+=`<path d="M${a[0]+OFF},${a[1]+OFF} C${a[0]+OFF+160},${a[1]+OFF} ${b[0]+OFF+160},${b[1]+OFF} ${b[0]+OFF},${b[1]+OFF}" fill="none" stroke="#3157D5" stroke-width="3" stroke-dasharray="8 7"/>`}}
   $('#mrel').innerHTML=h;
   const keep=new Set();if(MSEL){[MSEL,...relOf(MSEL)].forEach(id=>{let a=MN[id];while(a){keep.add(a.id);a=a.parent}})}
   W.classList.toggle('focus',!!MSEL);
   Object.values(MN).forEach(t=>{const e=EL[t.id];e.classList.toggle('sel',t.id===MSEL);e.classList.toggle('rel',!!MSEL&&relOf(MSEL).includes(t.id));e.classList.toggle('mainline',MAINON&&!!t.main);e.classList.toggle('fade',!!MSEL&&!keep.has(t.id))});
 }
 function bbox(ids){let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;ids.forEach(id=>{const p=POS[id];if(!p)return;x0=Math.min(x0,p.x);y0=Math.min(y0,p.y);x1=Math.max(x1,p.x+p.w);y1=Math.max(y1,p.y+p.h)});return {x0,y0,x1,y1}}
-function fitTo(ids,maxS=1.5,leaveRight=0,padR=0){const b=bbox(ids);b.x1+=padR;if(b.x0>b.x1)return;const vw=MW.clientWidth-leaveRight,vh=MW.clientHeight;const pad=90;
+function fitTo(ids,maxS=1.5,leaveRight=0,padR=0){const b=bbox(ids);b.x1+=padR;if(b.x0>b.x1)return;const vw=MW.clientWidth-leaveRight,vh=MW.clientHeight;const pad=76;
   const s=Math.max(.28,Math.min(maxS,(vw-pad*2)/(b.x1-b.x0),(vh-pad*1.6)/(b.y1-b.y0)));
-  setCam({s,x:vw/2-s*(b.x0+b.x1)/2,y:vh/2-s*(b.y0+b.y1)/2+10})}
+  setCam({s,x:vw/2-s*(b.x0+b.x1)/2,y:vh/2-s*(b.y0+b.y1)/2-16})}
 function visIds(){return Object.values(MN).filter(visible).map(t=>t.id)}
 function fitVisible(){fitTo(visIds(),1.3)}
 function closeDesc(t){t.kids.forEach(k=>{OPEN.delete(k.id);closeDesc(k)})}
@@ -502,17 +579,25 @@ function mindClick(t){HERO=null;
   layoutMind();fitTo([t.id,...t.kids.map(k=>k.id),t.parent.id],1.45);
 }
 function openPath(id){let a=MN[id].parent;while(a){OPEN.add(a.id);a=a.parent}}
-function mindSelect(id,hero){if(!MN[id])return;MSEL=id;MAINON=false;
+let detailTimer,focusedGoal=null;
+function mindSelect(id,hero,goal=null){clearTimeout(detailTimer);focusedGoal=goal;if(!MN[id])return;MSEL=id;MAINON=false;
   HERO=null;if(hero){OPEN.clear();OPEN.add('root');HERO=new Set();[id,...relOf(id)].forEach(x=>{let q=MN[x];while(q){HERO.add(q.id);q=q.parent}})}
   openPath(id);const rel=relOf(id).filter(r=>MN[r]);rel.forEach(openPath);layoutMind();
   const ids=[id,...rel];
-  const CARD=380;fitTo(hero?[...HERO].filter(x=>MN[x].depth>=2):ids,1.6,CARD,hero?230:0);
-  setTimeout(()=>{const e=EL[id];showDetail(id,e.getBoundingClientRect(),{dock:CARD,onGo:g=>mindSelect(g),onClose:()=>{MSEL=null;if(HERO){HERO=null;layoutMind()}else drawRel()}})},620)}
-$('#mHero').onclick=()=>mindSelect(C.heroNode||'pumsa',true);
+  const CARD=380;fitTo(hero?[...HERO].filter(x=>MN[x].depth>=2):ids,1.6,CARD,hero?35:0);
+  detailTimer=setTimeout(()=>{if(MSEL!==id||!MW.offsetParent)return;const e=EL[id];showDetail(id,e.getBoundingClientRect(),{dock:CARD,onGo:g=>mindSelect(g),onClose:()=>{MSEL=null;if(HERO){HERO=null;layoutMind();fitVisible()}else drawRel()}})},620)}
+$('#mHero').onclick=()=>mindSelect(C.heroNode||Object.keys(NODES).find(id=>relOf(id).length)||Object.keys(NODES)[0],true);
 $('#mFit').onclick=()=>{hideDetail();if(HERO){HERO=null;MSEL=null;layoutMind()}fitVisible()};
 $('#mAll').onclick=()=>{hideDetail();MSEL=null;HERO=null;Object.values(MN).forEach(t=>{if(t.kids.length)OPEN.add(t.id)});layoutMind();fitVisible()};
-$('#mMain').onclick=()=>{hideDetail();MSEL=null;HERO=null;MAINON=true;['t_c2','t_c3','t_c4'].forEach(i=>{if(MN[i]){OPEN.add(i);openPath(i)}});
-  ['t_c2','t_c3','t_c4'].forEach(i=>{const t=MN[i];if(t)t.kids.forEach(k=>{OPEN.delete(k.id);closeDesc(k)})});layoutMind();fitTo(['t_c2','t_c3','t_c4',...MN.t_c2.kids.map(k=>k.id),...MN.t_c3.kids.map(k=>k.id),...MN.t_c4.kids.map(k=>k.id)],1.2)};
+function mainPath(){
+ const marked=Object.values(MN).filter(t=>t.main).map(t=>t.id);
+ return marked.length?marked:goals.length?goals.map(g=>g.focus):ROOT.kids.map(t=>t.id)
+}
+$('#mMain').onclick=()=>{
+ hideDetail();MSEL=null;HERO=null;MAINON=true;OPEN.clear();OPEN.add('root');
+ for(const id of mainPath()){openPath(id);if(MN[id].kids.length)OPEN.add(id)}
+ layoutMind();fitVisible()
+};
 const zoomBy=(f,cx,cy)=>{const s=Math.max(.2,Math.min(2.6,CAM.s*f));cx=cx??MW.clientWidth/2;cy=cy??MW.clientHeight/2;setCam({s,x:cx-(cx-CAM.x)*s/CAM.s,y:cy-(cy-CAM.y)*s/CAM.s},true)};
 $('#mIn').onclick=()=>zoomBy(1.25);$('#mOut').onclick=()=>zoomBy(.8);
 MW.addEventListener('wheel',e=>{e.preventDefault();const r=MW.getBoundingClientRect();const f=Math.exp(-e.deltaY*0.0015);const s=Math.max(.2,Math.min(2.6,CAM.s*f));const cx=e.clientX-r.left,cy=e.clientY-r.top;setCam({s,x:cx-(cx-CAM.x)*s/CAM.s,y:cy-(cy-CAM.y)*s/CAM.s},false)},{passive:false});
@@ -520,7 +605,7 @@ let drag=null,moved=false;
 MW.addEventListener('pointerdown',e=>{if(e.target.closest('.mtools'))return;drag={x:e.clientX,y:e.clientY,cx:CAM.x,cy:CAM.y};moved=false});
 window.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>5){moved=true;MW.classList.add('drag');hideDetail()}if(moved)setCam({s:CAM.s,x:drag.cx+dx,y:drag.cy+dy},false)});
 window.addEventListener('pointerup',()=>{drag=null;MW.classList.remove('drag');setTimeout(()=>moved=false,0)});
-if(!ROOT){setMapMode('grid')}
+if(!ROOT){setMapMode('grid');$('#mapMode').style.display='none'}
 
 /* ================= GRID (平铺总览) ================= */
 $('#maproot').innerHTML=`<div class="ko">${esc(C.map.root.ko)}</div><div class="s">${esc(C.map.root.zh)} · ${total} 页 · ${Object.keys(NODES).length-1} 个知识点</div>`;
@@ -554,23 +639,84 @@ function drawMap(){
 window.addEventListener('resize',()=>{drawMap();layoutMind();layoutLens();(typeof layoutBins==='function'&&layoutBins())});
 /* ===== 2 ROUTE ===== */
 const ST=$('#steps');
-const teacherSeq=C.teacherOrder||C.sources.map(s=>s.ch).join(' → ');
-ST.innerHTML=`<div class="orders card c-yellow"><b>老师的顺序</b><div class="seq">${teacherSeq}</div><b>带学顺序</b><div class="seq">${C.route.map(r=>{const m=r.tag.match(/\d+/);return m?(r.reorder?`<i>${m[0]}</i>`:m[0]):''}).filter(Boolean).filter((v,i,a)=>v!==a[i-1]).join(' → ')}</div><span class="muted">标黄的那站是从后面挪上来的</span></div>`;
-C.route.forEach((r,i)=>{const b=el('button','step',`<span class="num">${i+1}</span><span>${esc(r.title)}${r.tag.includes('★')?' ★':''}<span class="tg">${esc(r.tag)}</span></span>`);b.onclick=()=>goStation(i);ST.appendChild(b)});
+const teacherSeq=C.teacherOrder||MAINSRC.map(s=>s.ch).join(' → ');
+ST.innerHTML=`<div class="orders card c-yellow"><b>${C.teacherOrder?'老师的顺序':'资料顺序'}</b><div class="seq">${esc(teacherSeq)}</div><b>带学顺序</b><div class="seq">${C.route.map(r=>{const m=r.tag.match(/\d+/);return m?(r.reorder?`<i>${m[0]}</i>`:m[0]):''}).filter(Boolean).filter((v,i,a)=>v!==a[i-1]).join(' → ')}</div>${C.route.some(r=>r.reorder)?'<span class="muted">标黄表示调整了学习顺序</span>':''}</div>`;
+C.route.forEach((r,i)=>{const b=el('button','step',`<span class="num">${i+1}</span><span>${esc(r.title)}${r.tag.includes('★')?' ★':''}<span class="tg">${esc(r.tag.replace(/★/g,""))}</span></span>`);b.onclick=()=>goStation(i);ST.appendChild(b)});
 let CUR=0;const seen=new Set();
+function focusStep(){
+  const step=ST.querySelector('.step.on');
+  if(!step||!ST.clientWidth)return;
+  if(matchMedia('(max-width:800px)').matches) ST.scrollLeft+=step.getBoundingClientRect().left-ST.getBoundingClientRect().left-8;
+  else if(step.offsetTop<ST.scrollTop||step.offsetTop+step.offsetHeight>ST.scrollTop+ST.clientHeight) ST.scrollTop=step.offsetTop-10;
+}
 function goStation(i){
   CUR=i;seen.add(i);const r=C.route[i];
   $$('.step').forEach((s,k)=>{s.classList.toggle('on',k===i);s.classList.toggle('done',seen.has(k)&&k!==i)});
   const S=$('#station');
-  S.innerHTML=`<span class="tag">第 ${i+1} 站 / 共 ${C.route.length} 站 · ${esc(r.tag)}</span>${r.reorder?'<span class="reorder">顺序调整</span>':''}
+  S.innerHTML=`<span class="tag">${i+1} / ${C.route.length} · ${esc(r.tag)}</span>${r.reorder?'<span class="reorder">顺序调整</span>':''}
    <h2>${esc(r.title)}</h2>
    <div class="why card c-yellow">${esc(r.why)}</div>
    <div class="body">${r.body.map(p=>`<p>${esc(p)}</p>`).join('')}</div>
-   <div class="secrow"><div class="sec"><h4>这一站的知识点（点开看地图位置）</h4><div class="chips">${r.nodes.map(id=>NODES[id]?`<button class="chip${NODES[id].key?' key':''}${NODES[id].hard?' hard':''}" data-n="${id}">${esc(NODES[id].zh)}<span class="ko">${esc(NODES[id].ko)}</span></button>`:'').join('')}</div>
-     ${r.lab?`<div class="btnrow"><button class="btn rose" data-lab="${r.lab}">去难点课件点一点 →</button></div>`:''}</div>
+   <div class="secrow"><div class="sec"><h4>这部分的知识点（点开看地图位置）</h4><div class="chips">${r.nodes.map(id=>NODES[id]?`<button class="chip${NODES[id].key?' key':''}${NODES[id].hard?' hard':''}" data-n="${id}">${esc(NODES[id].zh)}<span class="ko">${esc(NODES[id].ko)}</span></button>`:'').join('')}</div>
+     ${r.lab?`<div class="btnrow"><button class="btn rose" data-lab="${r.lab}">打开互动演示 →</button></div>`:''}</div>
      <div class="sec"><h4>讲义原页（点开对照）</h4><div class="stack" style="--n:${r.pages.length}">${r.pages.slice().reverse().map(([c,p],k,a)=>`<button class="thumb sk" style="--i:${a.length-1-k}" data-pg="${c}-${p}"><img loading="lazy" src="${PAGE_SRC(c,p)}" alt=""><span>第 ${c} 章 · 第 ${p} 页</span></button>`).join('')}${r.pages.length>1?`<span class="more">+${r.pages.length-1}</span>`:''}</div></div></div>
    ${r.check?`<div class="check card c-pink"><div class="q">自测：${esc(r.check.q)}</div><div class="a">${esc(r.check.a)}</div><div class="btnrow"><button class="btn" data-ck>看答案</button></div></div>`:''}
-   <div class="nav2">${i>0?`<button class="btn" data-nx="${i-1}">‹ 上一站</button>`:''}${i<C.route.length-1?`<button class="btn rose" data-nx="${i+1}">下一站 ›</button>`:''}</div>`;
+   <div class="nav2">${i>0?`<button class="btn" data-nx="${i-1}">‹ 上一部分</button>`:''}${i<C.route.length-1?`<button class="btn rose" data-nx="${i+1}">下一部分 ›</button>`:''}</div>`;
+  if(r.recall?.groups?.length){
+    const deck=r.recall, card=el('section');card.id='recall';
+    const head=el('header'),title=el('b');title.textContent=deck.title;
+    const toggle=el('button','btn');head.append(title,toggle);
+    const set=el('div','recallSet'),foot=el('footer');
+    const buttons=deck.groups.map(group=>{
+      const b=el('button','recallGroup');
+      b.innerHTML=`<b>${esc(group.cue)}</b><span class="recallItems"><span class="recallNames">${group.items.map(esc).join(' · ')}</span></span>`;
+      b.onclick=()=>{b.classList.toggle('covered');sync()};
+      set.append(b);return b;
+    });
+    function sync(){
+      const recalling=buttons.some(b=>b.classList.contains('covered'));
+      toggle.textContent=recalling?'全部揭开':'遮住名称，试着回想';
+      foot.textContent=[deck.source,recalling?'讲解和原页已暂时遮住。点一组核对，或点「全部揭开」回到讲解。':'点任意一组就能遮住或揭开，想继续学可以直接往下看。'].filter(Boolean).join('　');
+      buttons.forEach((b,i)=>{
+        const hidden=b.classList.contains('covered'),group=deck.groups[i];
+        b.setAttribute('aria-expanded',String(!hidden));
+        b.setAttribute('aria-label',group.cue+(hidden?'，点开核对':'，'+group.items.join('、')+'，点一下遮住'));
+      });
+    }
+    toggle.onclick=()=>{const cover=buttons.every(b=>!b.classList.contains('covered'));buttons.forEach(b=>b.classList.toggle('covered',cover));sync()};
+    sync();card.append(head,set,foot);S.querySelector('.body').after(card);
+  }
+  const visual=window.STATION_VISUALS?.[r.id] || r.visual;
+  const nav=S.querySelector('.nav2'), row=S.querySelector('.secrow');
+  const extra=el('details'),summary=el('summary');
+  summary.textContent=C.demo?'相关知识点与学习顺序':'相关知识点、原页与学习顺序';
+  if(C.demo)row.lastElementChild.remove();
+  const action=row.querySelector('.btnrow');
+  if(action&&!visual)nav.before(action);
+  else action?.remove();
+  extra.append(summary,S.querySelector('.why'),row);
+  if(visual){
+    const block=el('section','demo'),frame=el('iframe'),caption=el('small'),observe=el('b');
+    observe.textContent=visual.observe;
+    frame.title=r.title+' · 互动演示';
+    frame.setAttribute('sandbox','allow-scripts');
+    frame.height=Math.max(160,Math.min(900,Number(visual.height)||320));
+    frame.srcdoc=`<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">`+visual.html;
+    caption.textContent=visual.source;
+    block.append(observe,frame,caption);nav.before(block);
+  }
+  const ask=el('section','ask'),hint=el('small'),question=el('p'),copy=el('button','btn rose');
+  hint.textContent='把这句话发回原来的 AI 对话，接着聊';
+  question.textContent=visual?.prompt||r.prompt||('我在看第'+(i+1)+'部分「'+r.title+'」。请对照资料里的例子，一步步讲给我听。'+(C.goals?.find(g=>g.station===r.id)?.question||''));
+  copy.textContent='复制问题';
+  copy.onclick=async()=>{
+    try{await navigator.clipboard.writeText(question.textContent);copy.textContent='已复制，回对话粘贴'}
+    catch{const t=el('textarea');t.readOnly=true;t.value=question.textContent;copy.replaceWith(t);t.select();hint.textContent='选中文字复制，再粘贴到原对话'}
+  };
+  ask.append(hint,question,copy);nav.before(ask,extra);
+  const check=S.querySelector('.check');
+  if(check){const quiz=el('details');quiz.append(el('summary','','试一道题'),check);nav.before(quiz)}
+  focusStep();
   S.scrollTop=0;
   S.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>showDetail(b.dataset.n,b.getBoundingClientRect(),{noRoute:true,onMap:true,onGo:g=>{const c=S.querySelector(`[data-n="${g}"]`);showDetail(g,(c||b).getBoundingClientRect(),{noRoute:true,onMap:true})}}));
   S.querySelectorAll('[data-pg]').forEach(b=>b.onclick=()=>{const [c,p]=b.dataset.pg.split('-').map(Number);openPV(c,p,r.pages)});
@@ -579,10 +725,38 @@ function goStation(i){
   S.querySelectorAll('[data-nx]').forEach(b=>b.onclick=()=>goStation(+b.dataset.nx));
   const ck=S.querySelector('[data-ck]');if(ck)ck.onclick=()=>{ck.closest('.check').classList.add('open');ck.remove()};
 }
-goStation(0);
+const startStation=C.route.findIndex(r=>r.id===location.hash.split('/')[1]);
+goStation(Math.max(0,startStation));
 /* ===== 3 LAB ===== */
 const LAB=window.LAB||{};const P=LAB.sort||LAB.pumsa;
-if(!LAB.lens&&!P){$('.tab[data-v=lab]').style.display='none'}
+const exp=LAB.experiment;
+if(exp?.states?.length>=2){
+ const tab=el('button');tab.dataset.l='experiment';tab.textContent=exp.title;$('#labSeg').append(tab);
+ const box=el('div','lab');box.id='lab-experiment';$('#v-lab').append(box);
+ box.innerHTML=`<h2>${esc(exp.question)}</h2><div class="muted">${esc(exp.fixed)}</div>
+ <div id="experimentBox">
+ <div id="baseLabel"></div><div class="bar"><i id="baseBar"></i></div>
+ <div id="curLabel"></div><div class="bar"><i id="curBar"></i></div>
+ <input id="trial" type="range" min="0" max="${exp.states.length-1}" aria-label="${esc(exp.title)}">
+ <div style="display:flex;justify-content:space-between">${exp.states.map(v=>'<span>'+esc(v.label)+'</span>').join('')}</div></div>
+ <div><button class="btn" id="keepTrial">保留这次结果</button>　<button class="btn" id="resetTrial">重置</button></div>
+ <div id="finding" aria-live="polite"></div><div class="muted">${esc(exp.source)}</div>`;
+ const range=$('#trial'),max=Math.max(...exp.states.map(s=>s.value))||1;
+ let baseline;
+ function render(){
+  const cur=exp.states[+range.value];
+  for(const [id,name,v] of [['base','保留',baseline],['cur','当前',cur]]){
+   $('#'+id+'Label').textContent=name+'　'+v.label+'　·　'+v.value+' '+exp.unit;
+   $('#'+id+'Bar').style.width=(100*v.value/max)+'%';
+  }
+  range.setAttribute('aria-valuetext',cur.label);$('#finding').textContent=cur.note;
+ }
+ range.oninput=render;
+ $('#keepTrial').onclick=()=>{baseline=exp.states[+range.value];render()};
+ $('#resetTrial').onclick=()=>{range.value=exp.initial??0;baseline=exp.states[+range.value];render()};
+ $('#resetTrial').onclick();
+}
+if(!LAB.lens&&!P&&!$('#lab-experiment')){$('.tab[data-v=lab]').style.display='none'}
 if(LAB.lens){$('#labSeg [data-l=lens]').textContent=LAB.lens.title||'一句话分层看';$('#lensQ').textContent=LAB.lens.q||''}else $('#labSeg [data-l=lens]').style.display='none';
 if(P){$('#labSeg [data-l=pumsa]').textContent=P.title||'分类尺子';$('#pQ').textContent=P.q||''}else $('#labSeg [data-l=pumsa]').style.display='none';
 function setLab(l){$$('#labSeg button').forEach(b=>b.classList.toggle('on',b.dataset.l===l));$$('.lab').forEach(x=>x.classList.toggle('on',x.id==='lab-'+l));requestAnimationFrame(()=>{layoutLens();(typeof layoutBins==='function'&&layoutBins())})}
@@ -631,11 +805,11 @@ function layoutBins(){
 }
 }
 function b_color(k,r){return (r.bins[k].color)||['pink','blue','yellow'][k%3]}
-setLab(LAB.lens?'lens':'pumsa');
+setLab(LAB.lens?'lens':P?'pumsa':'experiment');
 /* ===== 4 COMPARE ===== */
 const chs=C.sources.map(s=>s.ch);let CC=chs.find(c=>CMP[c])||chs[0],CP=1,dOpen=false;
 $('#chsel').innerHTML=C.sources.map(s=>`<option value="${s.ch}">第 ${s.ch} 章 · ${esc(s.ko)}${CMP[s.ch]?'':' (未生成)'}</option>`).join('');
-$('#chsel').onchange=e=>{CC=+e.target.value;buildCh();const t=TALK[CC];setPage(t?Math.min(...t.filter(x=>!x.flag).map(x=>x.p)):1)};
+$('#chsel').onchange=e=>{CC=+e.target.value;buildCh();setPage(firstPage(CC))};
 $('#rawBtn').onclick=()=>{const on=$('#talk').classList.toggle('showraw');$('#rawBtn').textContent=on?'只看整理后':'看 AI 改了什么'};
 function rows(ch){return (CMP[ch]||[])}
 function rowOf(ch,p){return rows(ch).find(r=>r[0]===p)}
@@ -645,7 +819,7 @@ function buildCh(){
   $('#plist').innerHTML=h;$$('#plist .pg').forEach(b=>b.onclick=()=>setPage(+b.dataset.p));
   const talk=TALK[CC];$('#rawBtn').style.display=talk?'inline-flex':'none';$('#wMode').textContent=talk?'':'没有录音 · 中文串讲';$('#wTitle').textContent=talk?`课堂原话 🎙`:`逐页串讲 · 第 ${CC} 章`;
   const T=$('#talk');
-  if(!rows(CC).length){T.innerHTML=`<div id="emptyNote">这一章还没生成逐页内容。演示版先做了第 2–4 章（「词怎么构成 → 属于哪类 → 放进句子做什么」这条线）。</div>`;return}
+  if(!rows(CC).length){T.innerHTML=`<div id="emptyNote">这一章还没有逐页讲解。可以回到对话里，指定想先看的部分。</div>`;return}
   T.innerHTML=rows(CC).map(r=>{const [p,t,lines,plain]=r;const tl=(talk||[]).filter(x=>x.p===p);
     const said=tl.length?tl.map(x=>`<div class="tline${x.flag?' '+x.flag:''}">${x.flag?`<span class="flag">${x.flag==='fix'?'老师改口':'考试提醒'}</span>`:''}${x.t?`<span class="ts">${esc(x.t)}</span>`:''}${x.raw?`<div class="raw">${esc(x.raw)}</div>`:''}<div class="k">${esc(x.ko)}</div><div class="z">${esc(x.zh)}</div></div>`).join(''):'';
     return `<div class="ent${plain||said?'':' thin'}" data-p="${p}"><div class="eh"><span class="pn">p.${p}</span><span class="ko">${esc(t)}</span></div>${said}${plain?`<div class="say">${esc(plain)}</div>`:''}</div>`}).join('');
@@ -671,7 +845,11 @@ function openPage(ch,p){show('cmp');if(CC!==ch){CC=ch;buildCh()}setPage(p);toggl
 document.addEventListener('keydown',e=>{if(!$('#v-cmp').classList.contains('on'))return;const src=C.sources.find(s=>s.ch===CC);
   if(e.key==='ArrowDown'||e.key==='ArrowRight'){if(CP<src.pages)setPage(CP+1);e.preventDefault()}
   if(e.key==='ArrowUp'||e.key==='ArrowLeft'){if(CP>1)setPage(CP-1);e.preventDefault()}});
-buildCh();setPage(1);
+function firstPage(ch){
+  const pages=(TALK[ch]||[]).map(t=>t.p).filter(p=>Number.isInteger(p)&&p>0);
+  return pages.length?Math.min(...pages):(rows(ch)[0]?.[0]||1);
+}
+buildCh();setPage(firstPage(CC));
 requestAnimationFrame(()=>{layoutMind();fitVisible()});
 document.fonts&&document.fonts.ready.then(()=>{layoutMind();fitVisible();drawMap();layoutLens();(typeof layoutBins==='function'&&layoutBins())});
 })();
