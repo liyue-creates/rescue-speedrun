@@ -10,13 +10,13 @@
 
 > 帮我安装这个 Skill：https://github.com/liyue-creates/rescue-speedrun
 
-也可以[下载当前正式版 ZIP](https://github.com/liyue-creates/rescue-speedrun/archive/refs/heads/main.zip)，按工具要求导入 ZIP，或解压后选择包含 `SKILL.md` 的文件夹。已经装过旧版的用户，请从原链接更新或重新导入。打开技能目录中的 `SKILL.md`，版本应为 **2.0.3**。
+也可以[下载当前正式版 ZIP](https://github.com/liyue-creates/rescue-speedrun/archive/refs/heads/main.zip)，按工具要求导入 ZIP，或解压后选择包含 `SKILL.md` 的文件夹。已经装过旧版的用户，请从原链接更新或重新导入。打开技能目录中的 `SKILL.md`，版本应为 **2.0.4**。
 
 没有安装功能时，把 `SKILL.md` 和相关的 `references` 文件附在对话里，告诉 AI 按文件里的方法带你学。网页生成、文件保存和脚本执行取决于所用工具的能力。
 
 ## 先和 AI 商量怎么学
 
-第一次用，AI 会先简单介绍怎么学。你可以直接发资料，也可以先问「你能怎么帮我学？我们一起定个学习和复习计划吧。」告诉它你要准备什么、有多少时间、哪些已经会了。有自己的学法也可以直接说。
+第一次用，AI 会先简单介绍怎么学。你可以直接发资料，也可以先问「你能怎么帮我学？我们一起定个学习和复习计划吧。」先告诉它你想学到什么程度、能用多少时间。哪些已经会了、喜欢怎么学，都可以边学边聊。
 
 > 用这个 Skill 帮我复习。后天考试，我有两个晚上。先给我看完整的思维导图，标出哪些可以一起学，哪些要重点花时间。学过的地方我会告诉你。
 
