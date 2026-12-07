@@ -56,10 +56,13 @@
 
 | 文件 | 用途 |
 |---|---|
-| `SKILL.md` | 全部做法（单独读它就够） |
+| `SKILL.md` | 整个流程和讲法（先读它） |
 | `templates/workbench.html` | 学习工作台网页模板 |
 | `templates/course-data.example.js` | 工作台的数据格式 |
 | `templates/trim.html` + `trim-data.example.js` | 只有录音时：删闲聊 + 排提纲 |
+| `references/怎么讲.md` | 一站怎么讲懂：说人话的规矩，附真实复习的正反示范 |
+| `references/难点课件.md` | 难点辅助怎么挑、怎么设计 |
+| `references/工作台.md` | 网页学习工作台怎么做 |
 | `references/classroom-restore.md` | 有课堂录音时的原话还原规则 |
 | `examples/toy-photography/` | 示例：虚构的《摄影入门》3 章。下载后双击 `index.html`，四个页面怎么动一看就懂 |
 | `examples/media-lecture/` | 示例：一节 53 分钟的传媒课录音，删掉闲聊、排出提纲 |
